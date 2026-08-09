@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Salama - Software Engineer & Flutter Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Base Setup & Variables */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.35);
+            --glass-card-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+            --text-primary: #1d1d1f;
+            --text-secondary: #515154;
+            --btn-dark: #1d1d1f;
+            --btn-light: rgba(255, 255, 255, 0.5);
+            --accent-tag: rgba(29, 29, 31, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            background-color: #e3e5db;
+        }
+
+        /* Blurred Background Image Container */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center bottom;
+            filter: blur(20px) brightness(1.05) saturate(0.9);
+            transform: scale(1.1);
+        }
+
+        /* Overlay to match the light warm aesthetic */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(
+                180deg, 
+                rgba(245, 245, 240, 0.75) 0%, 
+                rgba(235, 237, 230, 0.45) 50%,
+                rgba(220, 222, 210, 0.6) 100%
+            );
+        }
+
+        /* Apple Glass Navbar */
+        header {
+            width: 90%;
+            max-width: 1100px;
+            margin-top: 20px;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: var(--glass-shadow);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-icon {
+            width: 22px;
+            height: 22px;
+            background: var(--btn-dark);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-resume {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: background 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-resume:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--btn-dark);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        /* Main Container */
+        main {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            scroll-margin-top: 100px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #34c759;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        h2.title {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        p.summary {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 780px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-glass {
+            background: var(--btn-light);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-1px);
+        }
+
+        /* Section Title Header */
+        .section-header {
+            width: 100%;
+            text-align: left;
+            margin: 40px 0 20px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Glass Cards Base Layout */
+        .glass-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Skills Grid Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: var(--accent-tag);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Timeline / Experience Layout */
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .card-date {
+            font-size: 13px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 4px 12px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+        }
+
+        ul.bullet-list {
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        ul.bullet-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .project-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-store {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-store:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-1px);
+        }
+
+        /* Education & Honors Card */
+        .edu-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 900px) {
+            h1 { font-size: 38px; }
+            nav { display: none; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Blurred Background Layers -->
+    <div class="bg-container"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Apple-style Navigation Bar -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>MOHAMED SALAMA</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <!-- Resume Download Button -->
+            <a href="Mohamed Salama Flutter Engineer CV.pdf" download class="btn-resume">📄 Resume</a>
+            <a href="mailto:mohamed.salama1055@gmail.com" class="btn-primary">Get In Touch</a>
+        </div>
+    </header>
+
+    <!-- Main Portfolio Content -->
+    <main>
+        <!-- Hero / Intro Section -->
+        <section class="hero" id="about">
+            <div class="badge">
+                <div class="badge-dot"></div>
+                <span>Egypt, New Cairo | Available for High-Impact Roles</span>
+            </div>
+
+            <h1>Mohamed Mahmoud Salama</h1>
+            <h2 class="title">Software Engineer | Flutter Developer</h2>
+
+            <!-- Updated Summary -->
+            <p class="summary">
+                I'm a Software Engineer with 4+ years of experience, specializing in Flutter and building production-grade mobile apps for Android and iOS. Proficient in Clean Architecture, BLoC, and SOLID principles across logistics and enterprise domains. I'm continuously improving my technical depth, decision-making, and software design skills while expanding into .NET backend and IoT systems. I'm looking forward to joining a team where I can add value, collaborate with talented engineers, and keep pushing my limits.
+            </p>
+
+            <div class="contact-links">
+                <a href="tel:+201271700824" class="btn-glass">📱 +20 127 170 0824</a>
+                <a href="mailto:mohamed.salama1055@gmail.com" class="btn-glass">✉️ mohamed.salama1055@gmail.com</a>
+                <a href="https://www.linkedin.com/in/mohamed-salama-3523761b0/" target="_blank" class="btn-glass">🔗 LinkedIn</a>
+                <a href="https://github.com/MohamedSalama0" target="_blank" class="btn-glass">🐙 GitHub</a>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <div class="section-header" id="skills">
+            <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="glass-card skill-card">
+                <h3>Flutter / Dart</h3>
+                <div class="tags-container">
+                    <span class="tag">Production apps</span>
+                    <span class="tag">Flavors</span>
+                    <span class="tag">Go Router</span>
+                    <span class="tag">Deep Linking</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>State Management</h3>
+                <div class="tags-container">
+                    <span class="tag">BLOC & Cubit</span>
+                    <span class="tag">Riverpod</span>
+                    <span class="tag">Provider</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Architecture</h3>
+                <div class="tags-container">
+                    <span class="tag">Clean Architecture</span>
+                    <span class="tag">MVVM</span>
+                    <span class="tag">BLOC Architecture</span>
+                    <span class="tag">SOLID Design Patterns</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Testing & Performance</h3>
+                <div class="tags-container">
+                    <span class="tag">Unit Testing</span>
+                    <span class="tag">Widget Testing</span>
+                    <span class="tag">Integration Testing</span>
+                    <span class="tag">TDD</span>
+                    <span class="tag">DDD</span>
+                    <span class="tag">Isolates</span>
+                    <span class="tag">DevTools Profiling</span>
+                    <span class="tag">Lazy Loading</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Networking</h3>
+                <div class="tags-container">
+                    <span class="tag">RESTful APIs</span>
+                    <span class="tag">GraphQL</span>
+                    <span class="tag">WebSockets</span>
+                    <span class="tag">Socket.IO</span>
+                    <span class="tag">Streams</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>IoT & .NET</h3>
+                <div class="tags-container">
+                    <span class="tag">ASP.NET Core</span>
+                    <span class="tag">C# APIs</span>
+                    <span class="tag">Arduino</span>
+                    <span class="tag">MQTT</span>
+                    <span class="tag">Embedded Systems</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Firebase</h3>
+                <div class="tags-container">
+                    <span class="tag">Push Notifications</span>
+                    <span class="tag">Crashlytics</span>
+                    <span class="tag">Authentication</span>
+                    <span class="tag">Firestore</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Native Development</h3>
+                <div class="tags-container">
+                    <span class="tag">Android (Kotlin/Java)</span>
+                    <span class="tag">iOS (Swift)</span>
+                    <span class="tag">Platform Channels</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>CI/CD & Tools</h3>
+                <div class="tags-container">
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub Actions</span>
+                    <span class="tag">Xcode</span>
+                    <span class="tag">App Store Connect</span>
+                    <span class="tag">TestFlight</span>
+                    <span class="tag">Agile/Scrum</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Programming Languages</h3>
+                <div class="tags-container">
+                    <span class="tag">Dart</span>
+                    <span class="tag">Kotlin</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">Swift</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">C#</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="glass-card skill-card">
+                <h3>Security</h3>
+                <div class="tags-container">
+                    <span class="tag">Obfuscation</span>
+                    <span class="tag">Encryption</span>
+                    <span class="tag">Secure Data Handling</span>
+                    <span class="tag">App Signing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Experience Section -->
+        <div class="section-header" id="experience">
+            <h2>Professional Experience</h2>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header-flex">
+                <div class="card-title">Mid-level Flutter Developer</div>
+                <!-- Updated Date -->
+                <div class="card-date">Dec 2025 - Present</div>
+            </div>
+            <div class="card-subtitle">Moltaqa | Software House</div>
+            <ul class="bullet-list">
+                <li>Building and scaling high-traffic Flutter apps serving thousands of daily active users with strong focus on performance and runtime stability.</li>
+                <li>Applying Clean Architecture and SOLID principles to maintain a highly modular, testable codebase.</li>
+                <li>Optimizing memory usage and app stability across a wide range of devices using Isolates and profiling.</li>
+                <li>Handling complex, multi-project business requirements under heavy real-time data loads.</li>
+                <li>Managed full App Store deployment: Xcode build, provisioning profiles, signing certs, App Store Connect submission, and TestFlight distribution.</li>
+            </ul>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header-flex">
+                <div class="card-title">Flutter Developer</div>
+                <div class="card-date">Jul 2024 - Dec 2025 (1 yr 6 mos)</div>
+            </div>
+            <div class="card-subtitle">CrystalPay | Business Management Solutions (F&B)</div>
+            <ul class="bullet-list">
+                <li><strong>F&B POS Ecosystem:</strong> Built and maintained a full Restaurant Management System (POS) using Flutter and Kotlin, serving +700 live clients including major F&B brands like Papa John's and Hot Restaurant across Egypt and internationally.</li>
+                <li><strong>Ordering & Checkout Flows:</strong> Engineered robust order processing features including multiple discounts & cashback support (loyalty/rewards), minimum order amount enforcement, and a seamless order pickup confirmation flow.</li>
+                <li><strong>Real-time Updates:</strong> Implemented real-time data sync using WebSockets and Dart Isolates for live order state updates and latency-sensitive financial transactions.</li>
+                <li><strong>Offline-First Architecture:</strong> Designed a large-scale local database layer using Sqflite to ensure continuous operation and data integrity without connectivity, keeping the architecture clean and scalable.</li>
+            </ul>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header-flex">
+                <div class="card-title">Flutter Developer</div>
+                <div class="card-date">Jan 2023 - Aug 2023 (8 mos)</div>
+            </div>
+            <div class="card-subtitle">QeemaTech | Software House</div>
+            <ul class="bullet-list">
+                <li>Collaborated with cross-functional teams (design, product, backend) to build responsive, production-ready applications.</li>
+                <li>Integrated Firebase services and RESTful APIs with unit and widget testing for code quality assurance.</li>
+                <li>Delivered Sokary App (MVVM, Riverpod, Firebase Auth) and Giggles SA, a school management app for parents in Saudi Arabia using Clean Architecture.</li>
+            </ul>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header-flex">
+                <div class="card-title">Flutter Developer</div>
+                <div class="card-date">Nov 2021 - Present</div>
+            </div>
+            <div class="card-subtitle">Freelancer</div>
+            <ul class="bullet-list">
+                <li>Developed and deployed cross-platform (iOS & Android) production apps: real estate platforms, a doctor booking app, and a land management system.</li>
+            </ul>
+        </div>
+
+        <!-- Key Projects Section -->
+        <div class="section-header" id="projects">
+            <h2>Key Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+            <div class="glass-card project-card">
+                <div>
+                    <h3>Restaurant Management System</h3>
+                    <div class="project-subtitle">Crystal Pay | Flutter + Kotlin</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Full POS ecosystem with real-time sync, offline-first support, and multi-branch control for 700+ clients including Papa John's and Hot Restaurant integrated with banking payment terminals and financial settlement APIs.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">WebSockets</span>
+                        <span class="tag">Isolates</span>
+                        <span class="tag">Sqflite</span>
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">BLOC</span>
+                        <span class="tag">Payment Integration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tard Station Driver with Store Links -->
+            <div class="glass-card project-card">
+                <div>
+                    <h3>Tard Station Driver</h3>
+                    <div class="project-subtitle">Moltaqa | Flutter</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Smart integrated logistics platform for Saudi Arabia connecting service providers, delivery drivers, distribution points, and management in one unified system. Features real-time GPS tracking, QR-based parcel confirmation, live order management, wallet earnings tracking, and Firebase push notifications.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">BLOC</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Real-time GPS</span>
+                        <span class="tag">QR Scanning</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.moltaqa.tard.driver" target="_blank" class="btn-store">▶ Play Store</a>
+                    <a href="https://apps.apple.com/ci/app/tard-station-driver/id6763335884" target="_blank" class="btn-store"> App Store</a>
+                </div>
+            </div>
+
+            <!-- Dalilkom with Store Links -->
+            <div class="glass-card project-card">
+                <div>
+                    <h3>Dalilkom - Saudi Business Directory</h3>
+                    <div class="project-subtitle">Moltaqa | Flutter</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Saudi-market business directory app covering restaurants, hospitals, and service providers with delivery numbers, working hours, location-based search, and category browsing.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">Maps & Navigation</span>
+                        <span class="tag">RESTful APIs</span>
+                        <span class="tag">Location Services</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.moltaqa.dalilkom.name" target="_blank" class="btn-store">▶ Play Store</a>
+                    <a href="https://apps.apple.com/sa/app/%D8%AF%D9%84%D9%8A%D9%84%D9%83%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A/id6505006032" target="_blank" class="btn-store"> App Store</a>
+                </div>
+            </div>
+
+            <!-- Modo with Store Links -->
+            <div class="glass-card project-card">
+                <div>
+                    <h3>Modo — Food Ordering App</h3>
+                    <div class="project-subtitle">Moltaqa | Flutter</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Food ordering platform connecting customers with restaurants to browse menus, place/customize orders, and track delivery end-to-end with live driver assignment. Rated 4.8/5 on Play Store.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">BLOC</span>
+                        <span class="tag">Real-time Order Tracking</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.moltaqa.modo.user" target="_blank" class="btn-store">▶ Play Store</a>
+                    <a href="https://apps.apple.com/eg/app/%D9%85%D9%88%D8%AF%D9%88-modo/id6742700878?l=ar" target="_blank" class="btn-store"> App Store</a>
+                </div>
+            </div>
+
+            <!-- Sokary with Play Store Link -->
+            <div class="glass-card project-card">
+                <div>
+                    <h3>Sokary App</h3>
+                    <div class="project-subtitle">Qeema Tech | Flutter</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Mobile application built with MVVM architecture, Riverpod state management, and Firebase Auth featuring push notification integration and a production-ready authentication flow.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">MVVM</span>
+                        <span class="tag">Riverpod</span>
+                        <span class="tag">Firebase Auth</span>
+                        <span class="tag">Push Notifications</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://play.google.com/store/apps/details?id=com.elsokary_qeematech.elsokary" target="_blank" class="btn-store">▶ Play Store</a>
+                </div>
+            </div>
+
+            <!-- NASA Suntastic with GitHub Link -->
+            <div class="glass-card project-card">
+                <div>
+                    <h3>NASA Suntastic - Hackathon Winner 2021</h3>
+                    <div class="project-subtitle">NASA Space Apps Challenge | Flutter</div>
+                    <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                        Solar energy tracking app that won NASA Space Apps 2021, demonstrating ability to tackle complex, data-driven engineering challenges under competition pressure.
+                    </p>
+                    <div class="tags-container">
+                        <span class="tag">MVVM</span>
+                        <span class="tag">Riverpod</span>
+                        <span class="tag">NASA Hackathon Winner</span>
+                    </div>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/MohamedSalama0/Suntastic" target="_blank" class="btn-store">🐙 GitHub Repository</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education & Achievements Section -->
+        <div class="section-header" id="education">
+            <h2>Education & Achievements</h2>
+        </div>
+
+        <div class="glass-card edu-card">
+            <div>
+                <h3 style="font-size: 20px; font-weight: 600;">Bachelor's Degree - Computer Science Educational</h3>
+                <div style="font-size: 15px; color: var(--text-secondary); font-weight: 500; margin-top: 4px;">Mansoura University</div>
+                <!-- Updated Grade & Details -->
+                <p style="font-size: 14px; color: var(--text-secondary); margin-top: 10px;">
+                    <strong>Grade:</strong> Very Good <br>
+                    <strong>Graduation Project: Suntastic</strong> — Awarded Excellent grade, ranked 1st place. Solar energy tracking app that won NASA Space Apps 2021.
+                </p>
+            </div>
+            <div class="card-date">2018 - 2022</div>
+        </div>
+    </main>
+
+</body>
+</html>
